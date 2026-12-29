@@ -1,5 +1,10 @@
 # Ishank Mishra Portfolio
 
+**[Live Demo](https://ishank2301.github.io/Potfolio-P2/)**
+
+The React and TypeScript client needs no environment variables. Use Node 22.12+ and pnpm. Run `pnpm install --frozen-lockfile`, `pnpm check`, then `pnpm build`. Publish the contents of `dist/public/` to the `gh-pages` branch. The Express server is optional for static hosting.
+
+
 Resume-tailored AI/ML engineering portfolio for agentic AI, RAG systems,
 fine-tuning, computer vision, and full stack AI products.
 
