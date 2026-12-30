@@ -1,6 +1,13 @@
 # Ishank Mishra Portfolio
 
-**[Live Demo](https://ishank2301.github.io/Potfolio-P2/)**
+**[Live Demo](https://ishank-portfolio-p2.vercel.app/) · [API health](https://ishank-portfolio-p2.vercel.app/api/health)**
+
+The React portfolio uses a FastAPI contact service with a dedicated Neon PostgreSQL inbox. Build the client with `npm run build` after dependency installation. Copy the contents of `dist/public/` to `inbox/web/`. In `inbox/`, install `python -m pip install -r requirements.txt`, set a private server-side `DATABASE_URL` with TLS and run `python -m uvicorn main:app`. Visit `http://localhost:8000`. Deploy the prepared inbox directory with the FastAPI preset. Use a separate database per environment.
+
+Only the database owner can list messages. In the Neon SQL editor, run `SELECT sent_at, name, email, message FROM inbox ORDER BY sent_at DESC`. The service sends no email. A sender may withdraw a submission before leaving the page. The next submission or health check clears messages older than 30 days. The form accepts four retained messages per address and 60 total per hour.
+
+
+**[Pages edition](https://ishank2301.github.io/Potfolio-P2/)**
 
 The React and TypeScript client needs no environment variables. Use Node 22.12+ and pnpm. Run `pnpm install --frozen-lockfile`, `pnpm check`, then `pnpm build`. Publish the contents of `dist/public/` to the `gh-pages` branch. The Express server is optional for static hosting.
 

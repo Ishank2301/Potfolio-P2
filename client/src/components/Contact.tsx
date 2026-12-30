@@ -1,3 +1,4 @@
+import Inbox from "./Inbox";
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { profile } from "../data/profile";
 
@@ -26,6 +27,7 @@ function Contact() {
           <MapPin size={18} /> {profile.location}
         </span>
       </div>
+      <Inbox />
     </section>
   );
 }
