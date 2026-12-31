@@ -6,11 +6,13 @@ Use the command deck to explain real project decisions and retain a reliable con
 
 ## Phase 1 · Immediate hardening and technical debt
 
-- [ ] Replace the production-readiness percentage in `client/src/components/CommandDeck.tsx` with a label that describes the actual display setting. Add a keyboard-controlled tab sequence, stable panel IDs and an accessible name for the meter.
-- [ ] Validate links in `client/src/data/profile.ts` and attach provenance to résumé metrics. Display the dataset, split and measurement date when a benchmark has supporting evidence. Keep unsupported results out of comparison views.
-- [ ] In `client/src/components/Inbox.tsx`, distinguish invalid input, rate limiting and service outages. In `inbox/main.py`, return a bounded retry interval when limits apply. Preserve unsent text and maintain a working email alternative.
+- [x] Replace the production-readiness percentage in `client/src/components/CommandDeck.tsx` with a label that describes the actual display setting. Add a keyboard-controlled tab sequence, stable panel IDs and an accessible name for the meter.
+- [x] Validate links in `client/src/data/profile.ts` and attach provenance to résumé metrics. Display the dataset, split and measurement date when a benchmark has supporting evidence. Keep unsupported results out of comparison views.
+- [x] In `client/src/components/Inbox.tsx`, distinguish invalid input, rate limiting and service outages. In `inbox/main.py`, return a bounded retry interval when limits apply. Preserve unsent text and maintain a working email alternative.
 
 **Acceptance** — A keyboard-only user can change all three modes, read the active description and submit the form. Simulated 422, 429 and 503 responses each give a useful recovery action without erasing the draft.
+
+**Phase 1 verification** — The deck now supports arrow keys, Home and End. The profile excludes accuracy figures without provenance. Run the database tests in `inbox/test_inbox.py` to check submission limits.
 
 ## Phase 2 · Production infrastructure and CI/CD
 

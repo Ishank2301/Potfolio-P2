@@ -11,14 +11,22 @@ export const profile = {
     github: "https://github.com/Ishank2301",
     linkedin: "https://www.linkedin.com/in/ishank2301/",
     kaggle: "https://www.kaggle.com/ishank2005",
-    portfolio: "https://ishankportfolio.netlify.app/",
+    portfolio: "https://ishank-dev-portfolio.vercel.app/",
   },
 };
 
-export const stats = [
+// Self-reported résumé metrics lack a dataset split or measurement date.
+export const resumeMetrics = [
+  { label: "Validation accuracy", value: "92%", source: "Résumé", dataset: "", split: "", measured: "" },
+  { label: "RAG answer accuracy", value: "85%+", source: "Résumé", dataset: "", split: "", measured: "" },
+];
+const baseStats = [
   { label: "B.Tech timeline", value: "2023-2027" },
-  { label: "Validation accuracy", value: "92%" },
-  { label: "RAG answer accuracy", value: "85%+" },
+  { label: "Featured projects", value: "5" },
+  { label: "Technical areas", value: "5" },
+  ...resumeMetrics.filter(m => m.dataset && m.split && m.measured).map(m => ({
+    label: [m.label, m.dataset, m.split, m.measured, m.source].join(" · "), value: m.value,
+  })),
   { label: "Hackathon finish", value: "Top 10" },
 ];
 
@@ -47,28 +55,28 @@ export const skillGroups = [
 
 export const projects = [
   {
-    name: "MediAgent v5.0",
-    type: "AI Medical Copilot",
+    name: "MediAgent",
+    type: "Private planning service",
     href: "https://github.com/Ishank2301/MediAgent",
-    stack: ["Python", "FastAPI", "LangGraph", "CrewAI", "React", "PostgreSQL", "Docker"],
+    stack: ["Python", "FastAPI", "React", "PostgreSQL"],
     impact:
-      "Multi-agent clinical decision support with diagnosis, drug interaction, and radiology triage agents.",
+      "An owner-only appointment planner for fictional data with a private PostgreSQL service.",
   },
   {
     name: "DeepReview-AI",
     type: "AI Reviewer Agent Platform",
     href: "https://github.com/Ishank2301/DeepReview-AI",
-    stack: ["LangChain", "AutoGen", "FastAPI", "Next.js", "GitHub API", "SQLite"],
+    stack: ["VS Code", "TypeScript", "Node.js", "SQLite"],
     impact:
-      "Autonomous pull request analysis with specialized agents for security, performance, style, and refactors.",
+      "Local editor review plus a hosted checker for three TypeScript correctness rules.",
   },
   {
     name: "Chat With PDF RAG",
     type: "Document Intelligence Pipeline",
     href: "https://github.com/Ishank2301/chat-with-pdf-rag",
-    stack: ["LangChain", "FAISS", "OpenAI API", "FastAPI", "Streamlit"],
+    stack: ["PDF.js", "SQLite", "FastAPI", "Ollama"],
     impact:
-      "Multi-document QA with semantic chunking, hybrid retrieval, re-ranking, and streaming responses.",
+      "Full-text passage search with PDF page citations and an optional local generation workflow.",
   },
   {
     name: "LLM Fine-Tuning",
@@ -89,9 +97,11 @@ export const projects = [
 ];
 
 export const achievements = [
-  "Top 10 finish out of 50+ teams at a national hackathon for MediAgent v5.0.",
+  "Top 10 finish out of 50+ teams at a national hackathon for MediAgent.",
   "Built JWT-authenticated FastAPI backends with SQLAlchemy, async endpoints, and AI streaming.",
-  "Reduced fine-tuning memory use by 60% and improved training speed by 40% with QLoRA.",
+  "Explored memory-efficient fine-tuning with QLoRA.",
   "Completed Deloitte Australia Data Analytics Job Simulation in 2024.",
   "Open-source contributor focused on LLM applications, RAG systems, and agentic AI workflows.",
 ];
+
+export const stats = baseStats.map(stat => ({...stat, value: stat.label === "Technical areas" ? String(skillGroups.length) : stat.label === "Featured projects" ? String(projects.length) : stat.value}));

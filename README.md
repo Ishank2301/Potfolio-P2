@@ -40,7 +40,9 @@ Set `DATABASE_URL` in the server environment to a private PostgreSQL connection 
 SELECT sent_at, name, email, message FROM inbox ORDER BY sent_at DESC
 ```
 
-The server stores messages for owner review and sends no email. It accepts up to four retained messages per address and 60 overall per rolling hour. A submission or health check removes entries older than 30 days. Avoid putting personal data or receipts in logs.
+The server stores messages for owner review and sends no email. It accepts up to four retained messages per address and 60 overall per rolling hour. A daily Vercel cron at 03:00 UTC calls `/api/maintenance` to remove messages older than 30 days. Configure a random `CRON_SECRET` server-side. Health checks are read-only. Retries of unchanged drafts reuse a random withdrawal receipt held in page memory.
+
+For a regression test, install HTTPX in the Python environment and set `TEST_DATABASE_URL` to a disposable PostgreSQL instance with schema creation rights. Run `python -m unittest test_inbox` in `inbox/` after the frontend build. Avoid putting personal data or receipts in logs.
 
 ## Release
 
@@ -62,5 +64,6 @@ The profile draws on Ishank Mishra’s résumé. Reported results belong to the 
 - Focus areas: LangChain, LangGraph, CrewAI, AutoGen, OpenAI APIs, RAG, QLoRA,
   FastAPI, React, Next.js, PostgreSQL, Docker, and AWS.
 - Education: B.Tech in Computer Software Engineering, 2023-2027.
-- Achievements include a top 10 national hackathon finish, 85%+ RAG answer
-  accuracy, 92% CV validation accuracy, and Deloitte Data Analytics simulation.
+- Achievements include a top 10 national hackathon finish, and Deloitte Data Analytics simulation.
+
+The profile hides résumé accuracy figures until a dataset, split and measurement date are available. Use Left, Right, Home and End to navigate the command deck.
