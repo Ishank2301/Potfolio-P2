@@ -2,86 +2,61 @@
 
 **[Live Demo](https://ishank-portfolio-p2.vercel.app/) · [API health](https://ishank-portfolio-p2.vercel.app/api/health)**
 
-The React portfolio uses a FastAPI contact service with a dedicated Neon PostgreSQL inbox. Build the client with `npm run build` after dependency installation. Copy the contents of `dist/public/` to `inbox/web/`. In `inbox/`, install `python -m pip install -r requirements.txt`, set a private server-side `DATABASE_URL` with TLS and run `python -m uvicorn main:app`. Visit `http://localhost:8000`. Deploy the prepared inbox directory with the FastAPI preset. Use a separate database per environment.
+This React 19 and TypeScript portfolio presents five projects, technical skills and experience. The command deck illustrates agents, retrieval and tuning. Its intensity slider controls presentation only. The contact form is backed by FastAPI and PostgreSQL.
 
-Only the database owner can list messages. In the Neon SQL editor, run `SELECT sent_at, name, email, message FROM inbox ORDER BY sent_at DESC`. The service sends no email. A sender may withdraw a submission before leaving the page. The next submission or health check clears messages older than 30 days. The form accepts four retained messages per address and 60 total per hour.
+Use `client/src/data/profile.ts` for project links and profile details. The [former Pages URL](https://ishank2301.github.io/Potfolio-P2/) redirects to the live application.
 
+## Next-stage engineering
 
-**[Redirect from Pages](https://ishank2301.github.io/Potfolio-P2/)**
+[Engineering roadmap](ROADMAP.md)
 
-The React and TypeScript client needs no environment variables. Use Node 22.12+ and pnpm. Run `pnpm install --frozen-lockfile`, `pnpm check`, then `pnpm build`. Publish the contents of `dist/public/` to the `gh-pages` branch. The Express server is optional for static hosting.
+1. **Hardening** — Make the command deck accessible and preserve failed contact submissions.
+2. **Delivery** — Verify the pnpm client and database-backed inbox as a single release.
+3. **Measurement** — Benchmark tab responsiveness and concurrent submissions.
+4. **Expansion** — Turn each deck mode into an evidence-backed project case study.
 
+## Run the full application
 
-Resume-tailored AI/ML engineering portfolio for agentic AI, RAG systems,
-fine-tuning, computer vision, and full stack AI products.
+Use Node 22.12+ and the pinned pnpm version through Corepack. Run `corepack pnpm dev` for UI work. The optional Express server started by `corepack pnpm start` serves compiled files on the port selected by `PORT`, which defaults to 3000. The static preview does not provide the FastAPI inbox. For contact testing, use the combined build below with a dedicated PostgreSQL database and a Python virtual environment.
 
-## Highlights
-
-- 2026-style responsive UI with glassy navigation, motion, and dense content.
-- Resume-backed data layer for skills, projects, achievements, links, and stats.
-- Interactive AI command deck with selectable system modes and an intensity control.
-- Project showcase for MediAgent, DeepReview-AI, chat-with-pdf-rag, LLM fine-tuning,
-  and DBZ-Fighter.
-- Production build served by a small Express static server.
-- Resume links include GitHub, LinkedIn, Kaggle, and the live Netlify portfolio.
-
-## Tech Stack
-
-- React 19
-- TypeScript
-- Vite
-- Framer Motion
-- Lucide React
-- Tailwind CSS tooling
-- Express
-- pnpm via Corepack
-
-## Getting Started
-
-```bash
-corepack pnpm install
-corepack pnpm dev
-```
-
-The dev server runs through Vite. If port `3000` is occupied, Vite will choose
-the next available port.
-
-## Useful Scripts
-
-```bash
+```sh
+corepack pnpm install --frozen-lockfile
 corepack pnpm check
 corepack pnpm build
-corepack pnpm preview
-corepack pnpm start
+python -c "import shutil; shutil.copytree('dist/public', 'inbox/web', dirs_exist_ok=True)"
+cd inbox
+python -m pip install -r requirements.txt
 ```
 
-## Project Structure
+Set `DATABASE_URL` in the server environment to a private PostgreSQL connection with TLS. The account needs permission to initialize the inbox table and its index. Start `python -m uvicorn main:app` from the inbox directory and open [localhost on port 8000](http://localhost:8000). Use that exact hostname for the local form origin check.
 
-```text
-client/
-  index.html
-  src/
-    App.tsx
-    index.css
-    components/
-      About.tsx
-      CommandDeck.tsx
-      Contact.tsx
-      Hero.tsx
-      Navigation.tsx
-      Projects.tsx
-      Skills.tsx
-    data/
-      profile.ts
-server/
-  index.ts
-shared/
-  const.ts
+## Verify the inbox
+
+1. Check `GET /api/health` for a connected database. Use a disposable local database for tests.
+2. Send a fictional message. Confirm one row in the private database using the query below.
+3. Select **Withdraw message** before leaving the page. The one-time receipt stays in page memory. Verify that the row disappeared.
+
+```sql
+SELECT sent_at, name, email, message FROM inbox ORDER BY sent_at DESC
 ```
+
+The server stores messages for owner review and sends no email. It accepts up to four retained messages per address and 60 overall per rolling hour. A submission or health check removes entries older than 30 days. Avoid putting personal data or receipts in logs.
+
+## Release
+
+Deploy a clean copy of `inbox/` including the freshly generated `web/` directory with the FastAPI preset on Vercel. Use separate server-side database settings for production, preview and development. Keep credentials outside the client bundle.
+
+The Vite build writes client assets to `dist/public/`. `server/index.ts` implements the optional Express preview. The combined deployment serves the same static files and the contact API through `inbox/main.py`. Keep the Pages redirect intact when releasing updates.
+
+## Project guide
+
+- [Command deck](client/src/components/CommandDeck.tsx) controls mode selection and the visual meter.
+- [Project cards](client/src/components/Projects.tsx) use profile data to render repository links.
+- [Contact section](client/src/components/Contact.tsx) provides email and social links alongside the [inbox form](client/src/components/Inbox.tsx).
 
 ## Resume Alignment
 
-The content is based on Ishank Mishra's resume:
+The profile draws on Ishank Mishra’s résumé. Reported results belong to the individual projects.
 
 - AI/ML engineer and full stack developer from Jaipur, India.
 - Focus areas: LangChain, LangGraph, CrewAI, AutoGen, OpenAI APIs, RAG, QLoRA,
@@ -89,12 +64,3 @@ The content is based on Ishank Mishra's resume:
 - Education: B.Tech in Computer Software Engineering, 2023-2027.
 - Achievements include a top 10 national hackathon finish, 85%+ RAG answer
   accuracy, 92% CV validation accuracy, and Deloitte Data Analytics simulation.
-
-## Verification
-
-Current checks:
-
-```bash
-corepack pnpm check
-corepack pnpm build
-```
