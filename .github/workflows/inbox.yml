@@ -1,0 +1,68 @@
+name: Portfolio delivery
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check and compile client
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm check
+          pnpm exec prettier --check server/index.ts
+          pnpm build
+          NODE_ENV=production PORT=3100 node dist/index.js &
+          sleep 2
+          curl -fsS localhost:3100/ > /dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:3100/api/missing)" = 404
+      - name: Validate Python and release boundaries
+        run: |
+          pip install -r inbox/requirements.txt httpx ruff
+          ruff check --select E9,F63,F7,F82 inbox checks
+          python checks/release.py release
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: Exercise disposable inbox and mobile client
+        run: |
+          docker compose up -d --build --wait app
+          docker compose exec -T -w /tmp db pg_isready -U postgres
+          docker compose run --rm --user root --no-deps -v "$PWD/inbox/test_inbox.py:/app/test_inbox.py:ro" app sh -ec 'pip install httpx && TEST_DATABASE_URL="$DATABASE_URL" python -m unittest test_inbox'
+          SITE=http://localhost:8000 python checks/contract.py
+          docker compose --profile test run --build --rm browser
+      - if: always()
+        run: docker compose down -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inbox
+          path: release/
+          retention-days: 14
+  preview:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: preview
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: inbox
+          path: release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - working-directory: release
+        env:
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          test -n "$VERCEL_TOKEN" && test -n "$VERCEL_PROJECT_ID" && test -n "$VERCEL_ORG_ID" || exit 1
+          npx --yes vercel@69.11.0 deploy --yes --token "$VERCEL_TOKEN"

@@ -16,6 +16,9 @@ async function startServer() {
       ? path.resolve(__dirname, "public")
       : path.resolve(__dirname, "..", "dist", "public");
 
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "Static preview only" });
+  });
   app.use(express.static(staticPath));
 
   // Handle client-side routing - serve index.html for all routes
