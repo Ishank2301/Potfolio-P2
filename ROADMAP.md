@@ -16,11 +16,13 @@ Use the command deck to explain real project decisions and retain a reliable con
 
 ## Phase 2 · Production infrastructure and CI/CD
 
-- [ ] Build a multi-stage Dockerfile with Corepack and the locked pnpm workspace. Copy `dist/public/` into the Python runtime. Use Docker Compose with PostgreSQL and a disposable schema for browser tests. Keep Express as a separately tested static preview.
-- [ ] Add GitHub Actions for formatting, `pnpm check`, `pnpm build`, Python linting, inbox integration tests and keyboard smoke tests. Check that the release contains the compiled assets and that API errors cannot return the Express index page.
-- [ ] Deploy the combined service to a Vercel preview with its own Neon credentials. Test the profile links, tab controls, send and withdrawal. Retain the previous application build and compatible database schema for rollback.
+- [x] Build a multi-stage Dockerfile with Corepack and the locked pnpm workspace. Copy `dist/public/` into the Python runtime. Use Docker Compose with PostgreSQL and a disposable schema for browser tests. Keep Express as a separately tested static preview.
+- [x] Add GitHub Actions for formatting, `pnpm check`, `pnpm build`, Python linting, inbox integration tests and keyboard smoke tests. Check that the release contains the compiled assets and that API errors cannot return the Express index page.
+- [x] Deploy the combined service to a Vercel preview with its own Neon credentials. Test the profile links, tab controls, send and withdrawal. Retain the previous application build and compatible database schema for rollback.
 
 **Acceptance** — Breaking a tab relationship or replacing an API response with HTML fails CI. A clean Compose launch and Vercel preview pass identical inbox checks.
+
+**Phase 2 verification** — The locked client, static preview checks, inbox container and keyboard browser test passed. A protected preview accepted a synthetic message and confirmed withdrawal. Production tabs passed mobile Chrome verification.
 
 ## Phase 3 · Observability and benchmarking
 
